@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Click on the heart my love</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #111;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    #container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    #text {
+        position: absolute;
+        top: 20%;
+        width: 100%;
+        text-align: center;
+        font-size: 28px;
+        letter-spacing: 1px;
+    }
+
+    #heart {
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        background: red;
+        transform: rotate(-45deg);
+        cursor: pointer;
+    }
+
+    #heart::before,
+    #heart::after {
+        content: "";
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    #heart::before {
+        top: -40px;
+        left: 0;
+    }
+
+    #heart::after {
+        left: 40px;
+        top: 0;
+    }
+
+    #message {
+        display: none;
+        position: absolute;
+        inset: 0;
+        background: #111;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 26px;
+        padding: 40px;
+        line-height: 1.4;
+    }
+</style>
+</head>
+<body>
+
+<div id="container">
+    <div id="text">Click on the heart my love ❤️</div>
+    <div id="heart"></div>
+    <div id="message">
+        You chased me long enough<br><br>
+        Turns out I was always yours 💗<br><br>
+        Stay cute darling!
+    </div>
+</div>
+
+<script>
+    const heart = document.getElementById("heart");
+    const message = document.getElementById("message");
+
+    let moving = true;
+
+    function randomPosition() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+        heart.style.left = x + "px";
+        heart.style.top = y + "px";
+    }
+
+    randomPosition();
+
+    document.addEventListener("mousemove", (e) => {
+        if (!moving) return;
+
+        const rect = heart.getBoundingClientRect();
+        const dx = e.clientX - (rect.left + rect.width / 2);
+        const dy = e.clientY - (rect.top + rect.height / 2);
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 120) {
+            randomPosition();
+        }
+    });
+
+    setTimeout(() => {
+        moving = false;
+    }, 30000);
+
+    heart.addEventListener("click", () => {
+        if (!moving) {
+            message.style.display = "flex";
+            heart.style.display = "none";
+            document.getElementById("text").style.display = "none";
+        }
+    });
+</script>
+
+</body>
+</html>
